@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vishal Pal | Backend Developer Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --light: #d8b4fe;
+  --card: #19152d;
+}
+
+body {
+  background: #0b0918;
+  color: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,9,24,.96);
+  border-bottom: 1px solid #302747;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--light);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 10%;
+  gap: 45px;
+
+  background:
+    radial-gradient(circle at 80% 30%, #49236c, transparent 35%),
+    radial-gradient(circle at 10% 90%, #34205e, transparent 35%);
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 65px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#a855f7,#ec4899);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #c7bfdc;
+  max-width: 550px;
+}
+
+.status {
+  display: inline-block;
+  color: #86efac;
+  background: #123222;
+  padding: 7px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.profile {
+  width: 310px;
+  height: 390px;
+  padding: 5px;
+  border-radius: 30px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg,#a855f7,#ec4899,#6366f1);
+  box-shadow: 0 0 40px #a855f744;
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  border-radius: 26px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#9333ea,#ec4899);
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 25px #a855f766;
+}
+
+section {
+  padding: 75px 10%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 35px;
+  color: var(--light);
+}
+
+.about {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: #d1c9e3;
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #35284e;
+  padding: 25px;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+  box-shadow: 0 8px 25px #a855f722;
+}
+
+.card h3 {
+  color: #d8b4fe;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #c6bfd7;
+  font-size: 14px;
+}
+
+.skill {
+  text-align: center;
+  font-weight: 600;
+  color: #e9d5ff;
+}
+
+.skill span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.timeline {
+  max-width: 750px;
+  margin: auto;
+}
+
+.timeline .card {
+  margin-bottom: 20px;
+  border-left: 4px solid var(--pink);
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: #d1c9e3;
+  margin: 15px 0;
+}
+
+.contact a:not(.btn) {
+  color: #d8b4fe;
+  text-decoration: none;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #aaa;
+  border-top: 1px solid #302747;
+}
+
+@media(max-width:750px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 55px 7%;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .profile {
+    width: 260px;
+    height: 330px;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Vishal Pal.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#life">Life's Canvas</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME SECTION -->
+
+<div class="hero" id="home">
+
+  <div class="hero-content">
+
+    <p>HELLO, WELCOME TO MY PORTFOLIO</p>
+
+    <h1>I'm <span>Vishal Pal</span></h1>
+
+    <h3>Entry-Level Backend Developer</h3>
+
+    <div class="status">
+      ● Open to Entry-Level Backend Developer Roles
+    </div>
+
+    <p>
+      BCA Student | Web Development Enthusiast
+      | Creative Thinker | Lifelong Learner
+    </p>
+
+    <p>
+      Passionate about technology, programming,
+      building websites and exploring new ideas.
+    </p>
+
+    <a href="#about" class="btn">Discover More</a>
+
+    <a href="#contact" class="btn">Contact Me</a>
+
+  </div>
+
+  <div class="profile">
+    <img src="profile.jpg" alt="Vishal Pal">
+  </div>
+
+</div>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about">
+
+    <p>
+      Hello! I'm Vishal Pal, currently pursuing
+      Bachelor of Computer Applications (BCA)
+      from Manipal University through Distance Learning.
+    </p>
+
+    <br>
+
+    <p>
+      I completed my Class 12th education from LPS
+      in the 2025 batch.
+    </p>
+
+    <br>
+
+    <p>
+      I have completed six months of training
+      at HyperVerge Academy, where I learned
+      HTML, JavaScript and Python.
+    </p>
+
+    <br>
+
+    <p>
+      I am interested in backend development,
+      web technologies and continuously improving
+      my technical knowledge.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+
+  <h2 class="section-title">My Technical Skills</h2>
+
+  <div class="cards">
+
+    <div class="card skill">
+      <span>🌐</span> HTML
+    </div>
+
+    <div class="card skill">
+      <span>🎨</span> CSS
+    </div>
+
+    <div class="card skill">
+      <span>⚡</span> JavaScript
+    </div>
+
+    <div class="card skill">
+      <span>🐍</span> Python
+    </div>
+
+    <div class="card skill">
+      <span>🔧</span> Git
+    </div>
+
+    <div class="card skill">
+      <span>🐙</span> GitHub
+    </div>
+
+    <div class="card skill">
+      <span>📱</span> Responsive Web Design
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LEARNING SECTION -->
+
+<section id="learning">
+
+  <h2 class="section-title">Currently Learning</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>
+        Exploring Artificial Intelligence and
+        its practical applications.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Claude AI</h3>
+      <p>
+        Learning AI-assisted workflows and
+        exploring new possibilities with Claude.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Coursera</h3>
+      <p>
+        Improving my knowledge and skills
+        through online learning.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+
+  <h2 class="section-title">Education & Training</h2>
+
+  <div class="timeline">
+
+    <div class="card">
+      <h3>Bachelor of Computer Applications</h3>
+      <p>Manipal University</p>
+      <p>2025 – 2028</p>
+      <p>Distance Learning</p>
+    </div>
+
+    <div class="card">
+      <h3>Class 12th</h3>
+      <p>LPS | 2025 Batch</p>
+    </div>
+
+    <div class="card">
+      <h3>Web Development Training</h3>
+      <p>HyperVerge Academy</p>
+      <p>Duration: 6 Months</p>
+      <p>HTML, JavaScript and Python</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LIFE'S CANVAS -->
+
+<section id="life">
+
+  <h2 class="section-title">Life's Canvas 🎨</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>📚 Reading</h3>
+      <p>
+        I enjoy reading and discovering new ideas.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>💡 Learning</h3>
+      <p>
+        Always curious about learning new things
+        and gaining knowledge.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🏐 Volleyball</h3>
+      <p>
+        I enjoy playing volleyball and
+        spending time in sports.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🏔️ Travelling</h3>
+      <p>
+        I love travelling, especially exploring
+        mountains and peaceful places.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+  <h2 class="section-title">My Projects</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Personal Portfolio</h3>
+      <p>
+        A creative personal portfolio website
+        built using HTML and CSS.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Web Development Learning</h3>
+      <p>
+        Practising web development and
+        improving programming fundamentals.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+  <h2 class="section-title">Let's Connect</h2>
+
+  <div class="contact">
+
+    <p>
+      I'm always interested in learning,
+      connecting and exploring new opportunities.
+    </p>
+
+    <p>
+      📧 Email:
+      <a href="mailto:vishal.ssb004@gamil.com">
+        vishal.ssb004@gamil.com
+      </a>
+    </p>
+
+    <p>
+      📞 Phone:
+      <a href="tel:+919936251177">
+        9936253177
+      </a>
+    </p>
+
+    <p>
+      💼 LinkedIn:
+      <a href="https://www.linkedin.com/in/vishal-pal-b274b130b/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Visit My LinkedIn Profile
+      </a>
+    </p>
+
+    <a class="btn"
+       href="mailto:vishal.ssb004@gamil.com">
+       Contact Me
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © <span id="year"></span> Vishal Pal
+  | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
